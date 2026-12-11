@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibrahemalsalamh.github.io/sustainable-transport-syria/sitemap.xml

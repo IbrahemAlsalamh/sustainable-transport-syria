@@ -5,6 +5,14 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Download the data | Sustainable Transport Syria (STS)</title>
 <meta content="Files behind the site: the Damascus street network as GeoJSON, the Syria transport statistics as CSV, the scripts that build them, and how to cite and reuse them." name="description"/>
+<link href="https://ibrahemalsalamh.github.io/sustainable-transport-syria/download.html" rel="canonical"/>
+<meta content="Sustainable Transport Syria (STS)" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="Download the data | Sustainable Transport Syria (STS)" property="og:title"/>
+<meta content="Files behind the site: the Damascus street network as GeoJSON, the Syria transport statistics as CSV, the scripts that build them, and how to cite and reuse them." property="og:description"/>
+<meta content="https://ibrahemalsalamh.github.io/sustainable-transport-syria/download.html" property="og:url"/>
+<meta content="https://ibrahemalsalamh.github.io/sustainable-transport-syria/images/reimagined-hejaz-plaza.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -49,8 +57,16 @@
 <h3 class="sec-h" id="script-files"><span class="sec-n">03</span>Scripts</h3>
 <div class="dl-grid"><div class="dl-card dl-b"><div class="dl-top"><span class="dl-kind">Python</span><span class="dl-size">10 KB</span></div><h4>Build the network</h4><p>Builds the routable network from an OpenStreetMap extract. Saved with a .txt ending; rename it to .py to run it.</p><a class="dl-link" href="data/build_network.py.txt" download>build_network.py.txt</a></div><div class="dl-card dl-b"><div class="dl-top"><span class="dl-kind">Python</span><span class="dl-size">3 KB</span></div><h4>Export to GeoJSON</h4><p>Converts the network to the two GeoJSON files above. Rename to .py to run it.</p><a class="dl-link" href="data/export_geojson.py.txt" download>export_geojson.py.txt</a></div></div>
 
-<h3 class="sec-h" id="reuse"><span class="sec-n">04</span>Using the files</h3>
-<p>The street network is derived from OpenStreetMap data, copyright OpenStreetMap contributors, which is available under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Open Database Licence</a>. Any reuse must credit OpenStreetMap and share derived databases under the same licence. The statistics tables compile figures published by the sources named in each row, so check the terms of the original source before redistributing a figure. To cite a file, give Sustainable Transport Syria (STS), the file name, the edition date and the page it came from.</p>
+<h3 class="sec-h" id="licence"><span class="sec-n">04</span>Licence and reuse</h3>
+<p id="reuse">Everything on this site can be reused if it is credited and the licence below is respected. The licence depends on the kind of material.</p>
+<ul class="std-list">
+<li><strong>Text, charts, tables and STS calculations</strong><span>Creative Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). You may copy, adapt and redistribute them, including commercially, if you give credit and say what you changed.</span></li>
+<li><strong>Images of Damascus</strong><span>AI-generated visualisations of a direction, not designs, shared under CC BY 4.0. Keep the "AI-generated" label when you reuse them.</span></li>
+<li><strong>Code</strong><span>The explorer (<code>routing.js</code>), the page scripts and the scripts that build the network are released under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT licence</a>.</span></li>
+<li><strong>Street network and catchment files</strong><span>Derived from OpenStreetMap data, copyright OpenStreetMap contributors, and available under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Open Database Licence</a> (ODbL 1.0). Any reuse must credit OpenStreetMap and share derived databases under the same licence.</span></li>
+<li><strong>Figures from other sources</strong><span>The statistics tables compile figures published by the sources named in each row. STS licenses its selection, calculations and arrangement under CC BY 4.0, but the underlying figures stay under the terms of the original source, so check those terms before redistributing a figure.</span></li>
+</ul>
+<p>To cite a file or page, give Sustainable Transport Syria (STS), the file or page name, the edition date and the address of the page. The licence texts are also in <code>LICENSE.md</code> in the <a href="https://github.com/IbrahemAlsalamh/sustainable-transport-syria" target="_blank" rel="noopener">source repository</a>.</p>
 <p>If a value is wrong, out of date or missing, or you hold data that fills one of the gaps listed under <a href="transport-stats.html#gaps">What is missing</a>, please write to the address on the <a href="about.html">About STS</a> page.</p>
 <div class="sec-pager"><a class="prev" href="routing.html"><span>&larr; Previous</span><strong>Catchment explorer</strong></a><a class="next" href="about.html"><span>Next &rarr;</span><strong>About STS</strong></a></div>
 </div></section>
@@ -88,6 +104,7 @@
 </div>
 <div class="wrap foot-bottom">
 <span>An independent initiative. Not affiliated with any government or employer.</span>
+<span><a href="download.html#licence">Licence</a>: text and charts CC BY 4.0, code MIT, map data OpenStreetMap contributors (ODbL).</span>
 
 </div>
 </footer>

@@ -22,6 +22,10 @@ This folder is the whole website. It is plain HTML, CSS and JavaScript with no b
 - `data/`: the street network (GeoJSON), the statistics tables (CSV), the catchment polygons and the scripts that build the network.
 - `data.json`: kept for compatibility with `site.js`; it is empty.
 
-## Data licence
+## Licence
+
+Text, charts, tables and images: CC BY 4.0. Code: MIT. Street network and catchment files: ODbL (OpenStreetMap contributors). See `LICENSE.md` and the Downloads page.
+
+## Data sources
 
 The street network is derived from OpenStreetMap, copyright OpenStreetMap contributors, under the Open Database Licence. The statistics tables compile figures from the sources named in each row.
