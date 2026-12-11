@@ -1,0 +1,50 @@
+"""Export the Damascus routable network (damascus-network.txt, or a .bin) to GeoJSON for GIS use.
+
+Usage: python3 export_geojson.py <damascus-network.txt|.bin> <out_prefix>
+Writes <out_prefix>-edges.geojson (street segments, one LineString per graph edge) and
+<out_prefix>-nodes.geojson (graph nodes). Edge properties: id, u, v (node ids), length_m, class,
+walk / bike / car ("both", "forward" = u to v only, "backward" = v to u only, or "no"),
+car_kmh (free-flow speed used for driving) and steps (1 where the segment is a flight of steps).
+Data: OpenStreetMap contributors, Open Database Licence (ODbL).
+"""
+import sys, json, struct, gzip, base64
+import numpy as np
+
+src, prefix = sys.argv[1], sys.argv[2]
+raw = open(src, 'rb').read()
+if src.endswith('.txt'):
+    raw = gzip.decompress(base64.b64decode(raw))
+hl = struct.unpack('<I', raw[:4])[0]
+head = json.loads(raw[4:4 + hl].decode())
+o = 4 + hl   # hl already includes the padding to a multiple of 4 bytes
+nn, ne, ng = head['nodes'], head['edges'], head['geom']
+nodes = np.frombuffer(raw, '<i4', nn * 2, o).reshape(-1, 2); o += nn * 8
+earr = np.frombuffer(raw, '<u4', ne * 4, o).reshape(-1, 4); o += ne * 16
+eattr = np.frombuffer(raw, 'u1', ne * 4, o).reshape(-1, 4); o += ne * 4
+geom = np.frombuffer(raw, '<i4', ng * 2, o).reshape(-1, 2)
+length = earr[:, 2].view('<f4')
+CL = head['classes']
+
+def dirn(f, fwd, bwd):
+    a, b = bool(f >> fwd & 1), bool(f >> bwd & 1)
+    return 'both' if a and b else 'forward' if a else 'backward' if b else 'no'
+
+def c(x, y): return [round(x / 1e6, 5), round(y / 1e6, 5)]
+
+feats = []
+for e in range(ne):
+    u, v = int(earr[e, 0]), int(earr[e, 1])
+    s = int(earr[e, 3]); t = int(earr[e + 1, 3]) if e + 1 < ne else ng
+    pts = [c(*nodes[u])] + [c(*geom[j]) for j in range(s, t)] + [c(*nodes[v])]
+    f = int(eattr[e, 0])
+    feats.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
+                  'properties': {'id': e, 'u': u, 'v': v, 'length_m': round(float(length[e]), 1),
+                                 'class': CL[int(eattr[e, 2])], 'walk': dirn(f, 0, 1), 'bike': dirn(f, 2, 3),
+                                 'car': dirn(f, 4, 5), 'car_kmh': int(eattr[e, 1]), 'steps': int(f >> 6 & 1)}})
+json.dump({'type': 'FeatureCollection', 'name': 'damascus_network_edges', 'features': feats},
+          open(prefix + '-edges.geojson', 'w'), separators=(',', ':'))
+nf = [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': c(*nodes[i])}, 'properties': {'id': i}}
+      for i in range(nn)]
+json.dump({'type': 'FeatureCollection', 'name': 'damascus_network_nodes', 'features': nf},
+          open(prefix + '-nodes.geojson', 'w'), separators=(',', ':'))
+print(ne, 'edges,', nn, 'nodes')

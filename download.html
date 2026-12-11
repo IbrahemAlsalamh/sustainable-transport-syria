@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Download the data | Sustainable Transport Syria (STS)</title>
+<meta content="Files behind the site: the Damascus street network as GeoJSON, the Syria transport statistics as CSV, the scripts that build them, and how to cite and reuse them." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="site-nav">
+<div class="nav-inner">
+<a class="brand" href="index.html">Sustainable Transport Syria</a>
+<button aria-label="Menu" aria-expanded="false" aria-controls="navLinks" class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+<nav class="links" id="navLinks" aria-label="Sections">
+<a href="index.html"><span class="n">&bull;</span>Overview</a>
+<a href="transport-planning.html"><span class="n">01</span>Transport planning discipline</a>
+<a href="mobility.html"><span class="n">02</span>Transport characteristics in Syria</a>
+<a href="strategy.html"><span class="n">03</span>Vision for Syria</a>
+<a href="vision.html"><span class="n">04</span>Damascus vision</a>
+<a href="transport-stats.html" class="active" aria-current="page"><span class="n">05</span>Data and updates</a>
+<a href="about.html"><span class="n">06</span>About STS</a>
+</nav>
+</div>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
+<main id="top">
+<section id="download"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><a href="transport-stats.html">Data and updates</a><span aria-hidden="true">/</span><span>Download the data</span></nav>
+<nav class="subnav" aria-label="In this section"><span class="subnav-label">In this section</span><a href="transport-stats.html">Transport stats</a><a href="policy-updates.html">Policy and project updates</a><a href="routing.html">Catchment explorer</a><a href="download.html" class="active" aria-current="page">Downloads</a></nav>
+<div class="section-head">
+<span class="kicker">05 DATA AND UPDATES</span>
+<h2>Download the data</h2>
+<p style="margin-top:1rem;">These are the files behind the site. The statistics tables hold every number that appears in the charts on <a href="transport-stats.html">Transport stats</a>, one row per value, so they can be sorted, charted or checked against the sources. The street network of Greater Damascus is the one used by the <a href="routing.html">catchment explorer</a>. The statistics files are refreshed with each six-monthly edition; the current edition is December 2026.</p>
+</div>
+
+<h3 class="sec-h" id="stats-files"><span class="sec-n">01</span>Transport statistics</h3>
+<div class="dl-grid"><div class="dl-card dl-a"><div class="dl-top"><span class="dl-kind">CSV</span><span class="dl-size">21 KB</span></div><h4>Fleet and GDP, 1980 to 2026</h4><p>Real GDP for each year from 1980 to 2023 (Penn World Table), the index with 2010 = 100, the World Bank estimates for 2024 and 2025, and every fleet figure on the chart with its definition and source. 97 rows.</p><a class="dl-link" href="data/sts-syria-fleet-and-gdp-1980-2026.csv" download>sts-syria-fleet-and-gdp-1980-2026.csv</a></div><div class="dl-card dl-a"><div class="dl-top"><span class="dl-kind">CSV</span><span class="dl-size">7 KB</span></div><h4>Syria transport statistics</h4><p>Registrations by directorate, new vehicle sales, imports, vehicles per 1,000 people, fuel use, trucks, emissions, road safety and reconstruction figures, one row per value. 40 rows.</p><a class="dl-link" href="data/sts-syria-transport-statistics.csv" download>sts-syria-transport-statistics.csv</a></div></div>
+<p>Each row has an indicator, a year, a value, a unit, a definition, a source with its link where one exists, and a quality code: <em>dataset</em> for a published series, <em>reported</em> for a figure given by a ministry or an agency, <em>estimate</em> for a published estimate, <em>press estimate</em> for an estimate reported in the press, <em>calculation</em> for a value STS derived from other rows, and <em>unverified</em> for a figure whose source could not be confirmed. Different definitions of the fleet are kept apart in separate indicators and should not be joined into one series. Real GDP is in constant 2021 US dollars from the Penn World Table and is meant for growth rates, not for comparison with nominal dollar GDP.</p>
+
+<h3 class="sec-h" id="network-files"><span class="sec-n">02</span>Damascus street network</h3>
+<div class="dl-grid"><div class="dl-card "><div class="dl-top"><span class="dl-kind">GeoJSON</span><span class="dl-size">20.8 MB</span></div><h4>Street segments</h4><p>70,066 street segments of Greater Damascus as lines, with walking, cycling and driving access in each direction, length, road class and the speed used for cars.</p><a class="dl-link" href="data/damascus-network-edges.geojson" download>damascus-network-edges.geojson</a></div><div class="dl-card "><div class="dl-top"><span class="dl-kind">GeoJSON</span><span class="dl-size">5.5 MB</span></div><h4>Junctions and ends</h4><p>52,067 junctions and street ends as points, with the ids that join the segments into a network.</p><a class="dl-link" href="data/damascus-network-nodes.geojson" download>damascus-network-nodes.geojson</a></div><div class="dl-card "><div class="dl-top"><span class="dl-kind">Text</span><span class="dl-size">2.2 MB</span></div><h4>Compact network for the explorer</h4><p>The same network, compressed and base64 encoded, as read by the catchment explorer.</p><a class="dl-link" href="data/damascus-network.txt" download>damascus-network.txt</a></div><div class="dl-card "><div class="dl-top"><span class="dl-kind">GeoJSON</span><span class="dl-size">4 KB</span></div><h4>Walking catchment</h4><p>Walking catchment polygon drawn on the Vision for Damascus map.</p><a class="dl-link" href="data/walking_catchment.geojson" download>walking_catchment.geojson</a></div><div class="dl-card "><div class="dl-top"><span class="dl-kind">GeoJSON</span><span class="dl-size">17 KB</span></div><h4>Cycling catchment</h4><p>Cycling catchment polygon drawn on the Vision for Damascus map.</p><a class="dl-link" href="data/cycling_catchment.geojson" download>cycling_catchment.geojson</a></div></div>
+<p>The GeoJSON files open directly in QGIS, ArcGIS or any web mapping library. Each segment carries a numeric id, the ids of its two end junctions (u and v), its length in metres, its OpenStreetMap road class, whether it can be walked, cycled or driven in each direction (both, forward, backward or no, where forward follows the line from u to v), the speed used for cars in km/h, and whether it is a flight of steps. The network was built from an OpenStreetMap extract of Syria dated 7 December 2026, which is not hosted here because of its size, and it shows the streets as mapped on that date. Results are suited to comparing areas and modes, not to precise journey planning.</p>
+
+<h3 class="sec-h" id="script-files"><span class="sec-n">03</span>Scripts</h3>
+<div class="dl-grid"><div class="dl-card dl-b"><div class="dl-top"><span class="dl-kind">Python</span><span class="dl-size">10 KB</span></div><h4>Build the network</h4><p>Builds the routable network from an OpenStreetMap extract. Saved with a .txt ending; rename it to .py to run it.</p><a class="dl-link" href="data/build_network.py.txt" download>build_network.py.txt</a></div><div class="dl-card dl-b"><div class="dl-top"><span class="dl-kind">Python</span><span class="dl-size">3 KB</span></div><h4>Export to GeoJSON</h4><p>Converts the network to the two GeoJSON files above. Rename to .py to run it.</p><a class="dl-link" href="data/export_geojson.py.txt" download>export_geojson.py.txt</a></div></div>
+
+<h3 class="sec-h" id="reuse"><span class="sec-n">04</span>Using the files</h3>
+<p>The street network is derived from OpenStreetMap data, copyright OpenStreetMap contributors, which is available under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Open Database Licence</a>. Any reuse must credit OpenStreetMap and share derived databases under the same licence. The statistics tables compile figures published by the sources named in each row, so check the terms of the original source before redistributing a figure. To cite a file, give Sustainable Transport Syria (STS), the file name, the edition date and the page it came from.</p>
+<p>If a value is wrong, out of date or missing, or you hold data that fills one of the gaps listed under <a href="transport-stats.html#gaps">What is missing</a>, please write to the address on the <a href="about.html">About STS</a> page.</p>
+<div class="sec-pager"><a class="prev" href="routing.html"><span>&larr; Previous</span><strong>Catchment explorer</strong></a><a class="next" href="about.html"><span>Next &rarr;</span><strong>About STS</strong></a></div>
+</div></section>
+</main>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top">&uarr;</a>
+<footer>
+<div class="wrap foot-grid">
+<div>
+<h4>Sustainable Transport Syria (STS)</h4>
+
+<p style="opacity:0.85; max-width:44ch; font-size:0.9rem;">Sustainable Transport Syria (STS) is an independent initiative. Content is updated as new data, research and feedback become available.</p>
+
+</div>
+<div>
+<h4>Sections</h4>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="transport-planning.html">Transport planning discipline: Meaning of transport planning</a></li>
+<li><a href="evolution.html">Transport planning discipline: Evolution of transport planning</a></li>
+<li><a href="mobility.html">Transport characteristics in Syria: Mobility characteristics</a></li>
+<li><a href="governance.html">Transport characteristics in Syria: Institutional responsibility</a></li>
+<li><a href="planning-standards.html">Transport characteristics in Syria: Planning standards</a></li>
+<li><a href="transport-energy.html">Transport characteristics in Syria: Transport energy</a></li>
+<li><a href="strategy.html">Vision for Syria: Six-step roadmap</a></li>
+<li><a href="modes-policy.html">Vision for Syria: Measures by transport mode</a></li>
+<li><a href="vision.html">Vision for Damascus</a></li>
+<li><a href="transport-stats.html">Data and updates: Transport statistics</a></li>
+<li><a href="policy-updates.html">Data and updates: Policy and project updates</a></li>
+<li><a href="routing.html">Data and updates: Catchment explorer</a></li>
+<li><a href="download.html">Data and updates: Downloads</a></li>
+<li><a href="about.html">About Sustainable Transport Syria (STS)</a></li>
+</ul>
+</div>
+
+</div>
+<div class="wrap foot-bottom">
+<span>An independent initiative. Not affiliated with any government or employer.</span>
+
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

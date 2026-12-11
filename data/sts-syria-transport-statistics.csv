@@ -1,0 +1,41 @@
+indicator,year,value,unit,definition,source,source_url,quality
+motor_vehicles_per_1000_people,2007,51.55,"per 1,000",Excludes two-wheelers,World Bank series via NationMaster,https://www.nationmaster.com/country-info/profiles/Syria/Transport,reported
+motor_vehicles_per_1000_people,2010,73.49,"per 1,000",Excludes two-wheelers,World Bank series via NationMaster,https://www.nationmaster.com/country-info/profiles/Syria/Transport/Roads,reported
+vehicles_per_1000_people,2025,98,"per 1,000",About 2.5 million vehicles over the UN population projection,STS calculation,,calculation
+vehicles_per_1000_people,2026,136,"per 1,000",About 3.6 million vehicles over the UN population projection,STS calculation,,calculation
+new_vehicle_sales,2010,87547,vehicles,"OICA, all new vehicles",OICA via CEIC,https://www.ceicdata.com/en/indicator/syria/motor-vehicles-sales,reported
+new_vehicle_sales,2017,5000,vehicles,"OICA, all new vehicles",OICA via CEIC,https://www.ceicdata.com/en/indicator/syria/motor-vehicles-sales,reported
+new_vehicle_sales,2018,7800,vehicles,"OICA, all new vehicles",OICA via CEIC,https://www.ceicdata.com/en/indicator/syria/motor-vehicles-sales,reported
+new_vehicle_sales,2019,12700,vehicles,"OICA, 11,428 cars and 1,272 commercial vehicles",OICA via CEIC,https://www.ceicdata.com/en/indicator/syria/motor-vehicles-sales,reported
+vehicle_imports_since_border_reopened,2024-12 to 2025-04,110000,vehicles,First months after the border reopened,Enab Baladi,https://english.enabbaladi.net/archives/2026/05/used-cars-drain-syrias-economy-services-and-environment/,press estimate
+vehicle_imports_since_border_reopened,2024-12 to 2026-05,500000,vehicles,"An economist's estimate, over 500,000; no official total",Enab Baladi,https://english.enabbaladi.net/archives/2026/05/used-cars-drain-syrias-economy-services-and-environment/,press estimate
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,63732,vehicles,Damascus,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,57777,vehicles,Aleppo,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,57372,vehicles,Idlib,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,48396,vehicles,Rif Dimashq,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,32512,vehicles,Hama,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,32511,vehicles,Daraa,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,23440,vehicles,Homs,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,17985,vehicles,Latakia,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,16811,vehicles,Tartus,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,7094,vehicles,Deir ez-Zor,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,4387,vehicles,Quneitra,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,4266,vehicles,Raqqa,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,99444,vehicles,Idlib test centre,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,85634,vehicles,Daraa test centre,"Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+vehicles_registered_2025_to_sep_2026,2025 to 2026-09,587895,vehicles,"Total, including other service centres","Ministry of Transport via SANA and Syria TV, 8 October 2026",,reported
+diesel_use_per_day,2026,12000000,litres per day,"National, all users","Minister of Energy, 20 September 2026",,reported
+gasoline_use_per_day,2026,8000000,litres per day,"National, all users","Minister of Energy, 20 September 2026",,reported
+freight_trucks,2025,31000,vehicles,"August 2025, about 8,000 under the state turn-based allocation",Ministry of Transport via SANA,https://tcf.org/content/report/road-warriors-how-a-fight-over-trucking-explains-the-new-syria/,reported
+freight_trucks_older_than_15_years,2026,70,percent,Share of the freight fleet,"Ministry of Transport media representative, January 2026",,reported
+co2_fossil_all_sectors,2022,31.2,Mt CO2,All sectors,Global Carbon Project via Worldometers,,dataset
+co2_fossil_all_sectors,2023,31.4,Mt CO2,All sectors,Global Carbon Project via Worldometers,,dataset
+co2_fossil_all_sectors,2024,31.4,Mt CO2,All sectors,Global Carbon Project via Worldometers,,dataset
+co2_transport_estimate,2015,6.4,Mt CO2,"2,132 ktoe of transport energy at 72 t CO2 per TJ; not an inventory",STS calculation from IAEA country profile,,calculation
+road_deaths,2010,4669,deaths,"22.9 per 100,000 people",WHO estimate,,estimate
+road_accidents_change_h1_2026_vs_h1_2025,2026,95,percent,First half of 2026 against first half of 2025,Ministry of Emergency and Disaster Management via Enab Baladi,https://english.enabbaladi.net/archives/2026/08/syrias-roads-9000-kilometers-of-deadly-risk/,reported
+road_injuries_change_h1_2026_vs_h1_2025,2026,99,percent,First half of 2026 against first half of 2025,Ministry of Emergency and Disaster Management via Enab Baladi,https://english.enabbaladi.net/archives/2026/08/syrias-roads-9000-kilometers-of-deadly-risk/,reported
+road_deaths_change_h1_2026_vs_h1_2025,2026,74,percent,First half of 2026 against first half of 2025,Ministry of Emergency and Disaster Management via Enab Baladi,https://english.enabbaladi.net/archives/2026/08/syrias-roads-9000-kilometers-of-deadly-risk/,reported
+road_network_length,2026,9058,km,Central road network,"Enab Baladi, August 2026",https://english.enabbaladi.net/archives/2026/08/syrias-roads-9000-kilometers-of-deadly-risk/,reported
+reconstruction_cost_all_sectors,2025,216,US$ billion,Best estimate; range 140 to 345,"World Bank, 21 October 2025",https://www.worldbank.org/en/news/press-release/2025/10/21/syria-s-post-conflict-reconstruction-costs-estimated-at-216-billion,estimate
+reconstruction_cost_infrastructure_networks,2025,82,US$ billion,"Road, rail, power, water and telecoms","World Bank, October 2025",https://www.worldbank.org/en/news/press-release/2025/10/21/syria-s-post-conflict-reconstruction-costs-estimated-at-216-billion,estimate

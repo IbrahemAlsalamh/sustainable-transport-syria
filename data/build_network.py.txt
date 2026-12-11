@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Build a compact, routable street network for Damascus from an OSM extract.
+
+Usage: python3 build_network.py <extract.osm.pbf> <out.bin or out.txt> [west south east north]
+
+An output name ending in .txt is written gzip-compressed and base64-encoded, which is the form
+the website loads (data/damascus-network.txt).
+
+Output (little-endian), all arrays 4-byte aligned:
+  uint32 header_length, header JSON (utf-8, padded to 4 bytes), then
+  nodes  : int32 lon_e6, int32 lat_e6               (n_nodes x 2)
+  edges  : uint32 u, uint32 v, float32 length_m,
+           uint32 geom_start                         (n_edges x 4 values)
+  eattr  : uint8 flags, uint8 car_kmh, uint8 klass, uint8 pad   (n_edges x 4)
+  geom   : int32 lon_e6, int32 lat_e6 of intermediate shape points
+flags bits: 0 walk u->v, 1 walk v->u, 2 bike u->v, 3 bike v->u,
+            4 car u->v, 5 car v->u, 6 steps
+"""
+import sys, json, math, struct, re
+import numpy as np
+import osmium
+
+src, out = sys.argv[1], sys.argv[2]
+W, S, E, N = (36.12, 33.38, 36.50, 33.66)
+if len(sys.argv) >= 7:
+    W, S, E, N = map(float, sys.argv[3:7])
+
+CLASSES = ['motorway','motorway_link','trunk','trunk_link','primary','primary_link','secondary','secondary_link',
+           'tertiary','tertiary_link','unclassified','residential','living_street','service','road','track','path',
+           'footway','pedestrian','steps','cycleway','corridor','other']
+CIDX = {c: i for i, c in enumerate(CLASSES)}
+CAR_CLASSES = {'motorway','motorway_link','trunk','trunk_link','primary','primary_link','secondary','secondary_link',
+               'tertiary','tertiary_link','unclassified','residential','living_street','service','road'}
+CAR_DEFAULT = {'motorway':80,'motorway_link':50,'trunk':60,'trunk_link':40,'primary':50,'primary_link':35,
+               'secondary':40,'secondary_link':30,'tertiary':35,'tertiary_link':30,'unclassified':30,
+               'residential':25,'living_street':10,'service':15,'road':25}
+WALK_NO = {'motorway','motorway_link','bridleway','proposed','construction','raceway','bus_guideway'}
+YES = {'yes','designated','permissive','official'}
+
+def parse_speed(v):
+    if not v: return None
+    m = re.match(r'^\s*(\d+(?:\.\d+)?)\s*(mph)?\s*$', v)
+    if not m: return None
+    s = float(m.group(1)) * (1.609 if m.group(2) else 1)
+    return int(max(5, min(120, round(s))))
+
+def way_modes(t):
+    hw = t.get('highway')
+    if hw is None: return None
+    if hw.endswith('_link') is False and hw not in CIDX and hw not in WALK_NO: hw_cls = 'other'
+    else: hw_cls = hw if hw in CIDX else 'other'
+    access = t.get('access')
+    # walking
+    walk = False
+    if hw not in WALK_NO and hw not in ('proposed','construction'):
+        walk = True
+        if hw == 'cycleway' and t.get('foot') not in YES: walk = False
+        if t.get('foot') == 'no': walk = False
+        if access in ('no','private') and t.get('foot') not in YES: walk = False
+    # cycling
+    bike = False
+    if hw in ('motorway','motorway_link','steps','bridleway','proposed','construction','corridor','raceway','bus_guideway'):
+        bike = False
+    elif hw in ('footway','pedestrian'):
+        bike = t.get('bicycle') in YES
+    else:
+        bike = t.get('bicycle') != 'no'
+    if access in ('no','private') and t.get('bicycle') not in YES: bike = False
+    # driving
+    car = hw in CAR_CLASSES
+    if car:
+        if hw == 'service' and t.get('service') in ('parking_aisle','driveway','emergency_access','drive-through'): car = False
+        for k in ('motor_vehicle','vehicle'):
+            if t.get(k) in ('no','private'): car = False
+        if access in ('no','private') and t.get('motor_vehicle') not in YES: car = False
+    speed = 0
+    if car:
+        speed = parse_speed(t.get('maxspeed')) or CAR_DEFAULT.get(hw, 25)
+    # direction
+    ow = t.get('oneway')
+    fwd, bwd = True, True
+    if ow in ('yes','true','1'): bwd = False
+    elif ow in ('-1','reverse'): fwd = False
+    elif t.get('junction') in ('roundabout','circular') or hw in ('motorway',) and ow != 'no': bwd = False
+    cf, cb = fwd, bwd
+    bf, bb = fwd, bwd
+    if bike and (t.get('oneway:bicycle') == 'no' or any(str(t.get(k,'')).startswith('opposite') for k in ('cycleway','cycleway:left','cycleway:right','cycleway:both'))):
+        bf = bb = True
+    if hw == 'cycleway' and ow is None: bf = bb = True
+    flags = 0
+    if walk: flags |= 1 | 2
+    if bike:
+        if bf: flags |= 4
+        if bb: flags |= 8
+    if car:
+        if cf: flags |= 16
+        if cb: flags |= 32
+    if hw == 'steps': flags |= 64
+    if flags & 63 == 0: return None
+    return flags, speed, CIDX.get(hw, CIDX['other'])
+
+def hav(lon1, lat1, lon2, lat2):
+    p = math.pi / 180
+    a = math.sin((lat2-lat1)*p/2)**2 + math.cos(lat1*p)*math.cos(lat2*p)*math.sin((lon2-lon1)*p/2)**2
+    return 12742000 * math.asin(math.sqrt(a))
+
+ways = []   # (flags, speed, cls, [(osm_id, lon, lat), ...])
+fp = osmium.FileProcessor(src, osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(osmium.filter.KeyFilter('highway'))
+n_all = 0
+for w in fp:
+    if not w.is_way(): continue
+    n_all += 1
+    r = way_modes(w.tags)
+    if r is None: continue
+    pts = []
+    inside = False
+    ok = True
+    for n in w.nodes:
+        if not n.location.valid(): ok = False; break
+        lon, lat = n.location.lon, n.location.lat
+        pts.append((n.ref, lon, lat))
+        if W <= lon <= E and S <= lat <= N: inside = True
+    if ok and inside and len(pts) >= 2:
+        ways.append((r[0], r[1], r[2], pts))
+print('highway ways read', n_all, 'kept in bbox', len(ways), file=sys.stderr)
+
+# intersection nodes: used by >1 way, way ends, or repeated in a way
+use = {}
+for fl, sp, cl, pts in ways:
+    seen = set()
+    for i, (ref, lon, lat) in enumerate(pts):
+        c = 1
+        if i == 0 or i == len(pts) - 1: c = 2
+        if ref in seen: c = 2
+        seen.add(ref)
+        use[ref] = use.get(ref, 0) + c
+node_index, node_xy = {}, []
+def nid(ref, lon, lat):
+    i = node_index.get(ref)
+    if i is None:
+        i = len(node_xy); node_index[ref] = i; node_xy.append((lon, lat))
+    return i
+
+edges = []  # u, v, length, flags, speed, cls, geom[(lon,lat)]
+for fl, sp, cl, pts in ways:
+    start = 0
+    for i in range(1, len(pts)):
+        ref, lon, lat = pts[i]
+        if use[ref] >= 2 or i == len(pts) - 1:
+            seg = pts[start:i+1]
+            if any(W <= p[1] <= E and S <= p[2] <= N for p in seg):
+                L = 0.0
+                for a, b in zip(seg[:-1], seg[1:]): L += hav(a[1], a[2], b[1], b[2])
+                u = nid(seg[0][0], seg[0][1], seg[0][2]); v = nid(seg[-1][0], seg[-1][1], seg[-1][2])
+                if u != v or L > 20:
+                    edges.append((u, v, L, fl, sp, cl, [(p[1], p[2]) for p in seg[1:-1]]))
+            start = i
+print('edges', len(edges), 'nodes', len(node_xy), file=sys.stderr)
+
+# keep only the largest connected component per mode
+parent = list(range(len(node_xy)))
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]; x = parent[x]
+    return x
+def components(mask):
+    for i in range(len(parent)): parent[i] = i
+    for u, v, L, fl, sp, cl, g in edges:
+        if fl & mask:
+            a, b = find(u), find(v)
+            if a != b: parent[a] = b
+    cnt = {}
+    for u, v, L, fl, sp, cl, g in edges:
+        if fl & mask:
+            r = find(u); cnt[r] = cnt.get(r, 0) + 1
+    best = max(cnt, key=cnt.get)
+    return {r for r in cnt if r == best}, [find(u) for u, *_ in edges]
+new_edges = []
+keepflags = []
+for mask, label in ((3, 'walk'), (12, 'bike'), (48, 'car')):
+    best, roots = components(mask)
+    keep = [(fl & mask) and roots[i] in best for i, (u, v, L, fl, sp, cl, g) in enumerate(edges)]
+    total = sum(1 for e in edges if e[3] & mask)
+    print(label, 'edges', total, 'kept in main component', sum(1 for k in keep if k), file=sys.stderr)
+    keepflags.append((mask, keep))
+for i, e in enumerate(edges):
+    u, v, L, fl, sp, cl, g = e
+    nf = fl & 64
+    for mask, keep in keepflags:
+        if keep[i]: nf |= fl & mask
+    if nf & 63: new_edges.append((u, v, L, nf, sp, cl, g))
+edges = new_edges
+
+# compact node ids
+used = sorted({e[0] for e in edges} | {e[1] for e in edges})
+remap = {o: i for i, o in enumerate(used)}
+nodes = np.array([[round(node_xy[o][0]*1e6), round(node_xy[o][1]*1e6)] for o in used], dtype='<i4')
+E_n = len(edges)
+earr = np.zeros((E_n, 4), dtype='<u4'); eattr = np.zeros((E_n, 4), dtype='u1')
+geom = []
+for i, (u, v, L, fl, sp, cl, g) in enumerate(edges):
+    earr[i, 0] = remap[u]; earr[i, 1] = remap[v]
+    earr[i, 2] = np.float32(L).view(np.uint32)
+    earr[i, 3] = len(geom)
+    eattr[i, 0] = fl; eattr[i, 1] = sp; eattr[i, 2] = cl
+    for lon, lat in g: geom.append((round(lon*1e6), round(lat*1e6)))
+geom_arr = np.array(geom if geom else [[0, 0]], dtype='<i4')
+head = {'format': 1, 'nodes': int(len(nodes)), 'edges': int(E_n), 'geom': int(len(geom)),
+        'bbox': [W, S, E, N], 'classes': CLASSES, 'source': 'OpenStreetMap contributors (ODbL)',
+        'extract': src.split('/')[-1]}
+hb = json.dumps(head).encode()
+hb += b' ' * ((-len(hb)) % 4)
+payload = struct.pack('<I', len(hb)) + hb + nodes.tobytes() + earr.tobytes() + eattr.tobytes() + geom_arr.tobytes()
+if out.endswith('.txt'):   # gzip + base64, the form served by the website
+    import gzip, base64
+    open(out, 'w').write(base64.b64encode(gzip.compress(payload, 9)).decode())
+else:
+    open(out, 'wb').write(payload)
+tot = sum(e[2] for e in edges)/1000
+print(json.dumps({'nodes': len(nodes), 'edges': E_n, 'geom_pts': len(geom), 'km_all': round(tot),
+      'km_walk': round(sum(e[2] for e in edges if e[3] & 3)/1000), 'km_bike': round(sum(e[2] for e in edges if e[3] & 12)/1000),
+      'km_car': round(sum(e[2] for e in edges if e[3] & 48)/1000)}), file=sys.stderr)

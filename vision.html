@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vision for Damascus | Sustainable Transport Syria (STS)</title>
+<meta content="The case for a people-centred Damascus: its starting point, the space efficiency of mass transit and three reimagined places, with walking and cycling catchment maps." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="leaflet.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="site-nav">
+<div class="nav-inner">
+<a class="brand" href="index.html">Sustainable Transport Syria</a>
+<button aria-label="Menu" aria-expanded="false" aria-controls="navLinks" class="nav-mobile-toggle" id="mobileToggle">&#9776;</button>
+<nav class="links" id="navLinks" aria-label="Sections">
+<a href="index.html"><span class="n">&bull;</span>Overview</a>
+<a href="transport-planning.html"><span class="n">01</span>Transport planning discipline</a>
+<a href="mobility.html"><span class="n">02</span>Transport characteristics in Syria</a>
+<a href="strategy.html"><span class="n">03</span>Vision for Syria</a>
+<a href="vision.html" class="active" aria-current="page"><span class="n">04</span>Damascus vision</a>
+<a href="transport-stats.html"><span class="n">05</span>Data and updates</a>
+<a href="about.html"><span class="n">06</span>About STS</a>
+</nav>
+</div>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
+<main id="top">
+<section id="vision">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Vision for Damascus</span></nav>
+<div class="section-head">
+<span class="kicker">04 VISION FOR DAMASCUS</span>
+
+<h2>Vision for Damascus</h2>
+
+<p style="margin-top:1rem;">Damascus is one of the oldest continuously inhabited cities in the world. Its core was laid out for people on foot, long before the car, and it is still dense, mixed-use and walkable. Today the city is rebuilding and motorising at the same time: an estimated 500,000 or more cars were imported into Syria between December 2024 and May 2026, and the streets of the capital were not designed to carry them. The question this page asks is what Damascus could become if that growth is steered instead of left to settle by itself.</p>
+<p>It is a vision, not a masterplan. It applies the six steps of <a href="strategy.html">Vision for Syria</a> to one city. The page is written to be read on its own: each part states its idea in words and numbers, and three illustrative images at the end show what it could look like on the street.</p>
+
+</div>
+
+<h3 style="margin-top:2.4rem;">Where Damascus starts</h3>
+<p>Most residents already move sustainably, on foot or by public transport, despite worsening congestion and streets that were never designed to carry today's volume of traffic safely or comfortably. That combination is the opportunity: a city that has not yet locked itself into car-dependent design has more freedom to choose a different path than one trying to retrofit sustainability after the fact.</p>
+
+<div class="grid-3" style="margin:1.6rem 0 2.4rem;">
+<div class="example-card">
+<span class="ex-stat">Majority</span>
+<h5>of trips already on foot or public transport</h5>
+<p>Not a target to reach: a foundation already in place, and worth protecting as car ownership rises.</p>
+</div>
+<div class="example-card">
+<span class="ex-stat">0</span>
+<h5>existing BRT or metro lines</h5>
+<p>No legacy high-capacity infrastructure to retrofit: a rare chance to build the right thing the first time, not undo the wrong one.</p>
+</div>
+<div class="example-card">
+<span class="ex-stat">≈2 km</span>
+<h5>walkable from the city centre in 30 minutes</h5>
+<p>A large share of daily destinations already sit within comfortable walking or cycling range: see the catchment below.</p>
+</div>
+</div>
+
+<p>That starting point is worth protecting, and the next three parts test it. The first asks how much of the city people can already reach without a car. The second asks what a street does with its space when that space goes to different modes. The third asks why electric cars, often offered as the answer to rising car numbers, do not change that result. The three images at the end then show the ideas in place.</p>
+
+<h3 style="margin-top:3rem;">How far can you get without a car?</h3>
+<p>The first test is distance. A compact, mixed-use core is one of Damascus's quiet advantages. The map below shows real walking and cycling catchments from a reference point near the Old City, generated with OpenRouteService's street-network routing, in 10-minute bands.</p>
+
+<div class="illustration-wrap" style="padding:0.6rem;">
+<div class="map-toolbar">
+<div class="tabs-nav" id="catchTabsNav">
+<button class="tab-btn active" data-catch="walk">
+<svg fill="none" stroke="#16241F" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="13" cy="4" r="2"></circle><path d="M10 22l1-7-3-2 1-6 4-2 3 3 3 1M8 13l-3 2v5"></path></svg>
+<span>Walking</span>
+</button>
+<button class="tab-btn" data-catch="cycle">
+<svg fill="none" stroke="#16241F" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="6" cy="17" r="3.5"></circle><circle cx="18" cy="17" r="3.5"></circle><path d="M6 17l4-9h4l4 9M10 8h3M9.5 8L13 13h5"></path></svg>
+<span>Cycling</span>
+</button>
+</div>
+<div class="catch-legend" id="catchLegend"></div>
+</div>
+<div id="catchmentMap"></div>
+</div>
+<p class="svg-caption">Real isochrones from OpenRouteService (walking and cycling network routing), not a straight-line estimate: drag and zoom to explore the street names and neighbourhoods beneath them. Base map tiles &copy; Esri.</p>
+
+
+
+
+
+<p>To test other start points, modes and travel times, use the <a href="routing.html">catchment explorer</a>, which calculates catchments live on the OpenStreetMap street network of Greater Damascus.</p>
+
+<h3 style="margin-top:3rem;" id="space">Moving more people in less space</h3>
+<p>The second test is space. The scenes at the end of this page are not only about comfort. They rest on simple arithmetic: a street is a fixed amount of space, and some modes use it far more efficiently than others. In a dense, historic core such as central Damascus, widening streets is rarely an option, so the real question is which modes the existing width should serve. The answer is the one that carries the most people for the least space.</p>
+
+<div class="in-brief">
+<span class="in-brief-label">In brief</span>
+<div class="item"><strong>Up to 8,000 people per hour</strong> can pass through one dedicated bus lane, against 600 to 1,600 through a lane of private cars.</div>
+<div class="item"><strong>About one eighth of the space.</strong> One standard bus has roughly an eighth of the footprint of the 32 cars needed to carry the same 48 people.</div>
+<div class="item"><strong>Electric cars keep the footprint.</strong> They change what comes out of the exhaust and how much noise the vehicle makes, not how much street each person uses.</div>
+</div>
+
+<h4 class="sp-h">People moved per hour through one lane</h4>
+<div class="cap-chart" role="img" aria-label="Bar chart of peak capacity of one 3 metre lane: private cars 600 to 1,600 people per hour, standard bus lane 1,800, dedicated articulated bus lane up to 8,000, four-car light rail up to 15,000.">
+<div class="cap-row"><div class="cap-label">Lane of private cars<small>1 to 2 people per car</small></div><div class="cap-track"><div class="cap-bar car" style="width:10.7%"></div></div><div class="cap-val">600 to 1,600</div></div>
+<div class="cap-row"><div class="cap-label">Standard bus lane<small>30 buses an hour, 60 people each</small></div><div class="cap-track"><div class="cap-bar" style="width:12%"></div></div><div class="cap-val">1,800</div></div>
+<div class="cap-row"><div class="cap-label">Dedicated bus lane<small>80 articulated buses an hour, 100 people each</small></div><div class="cap-track"><div class="cap-bar" style="width:53.3%"></div></div><div class="cap-val">up to 8,000</div></div>
+<div class="cap-row"><div class="cap-label">Tram or light rail<small>four-car trains</small></div><div class="cap-track"><div class="cap-bar" style="width:100%"></div></div><div class="cap-val">up to 15,000</div></div>
+</div>
+<p class="svg-caption">Peak capacity of one lane of about 3 m (10 ft) at normal operations, in people per hour. Source: NACTO, Transit Street Design Guide, "Designing to Move People", based on the Transit Capacity and Quality of Service Manual (3rd ed.).</p>
+
+<h4 class="sp-h">Street space needed for the same 48 people</h4>
+<div class="space-compare" role="img" aria-label="Footprint of 48 people travelling by 32 petrol cars, 32 electric cars or one standard bus, drawn to the same scale. The cars need about 260 square metres each time, the bus about 31 square metres.">
+<div class="sp-panel"><div class="sp-draw"><div class="sp-cars petrol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><strong>32 petrol cars</strong><span class="sp-area">about 260 m&sup2;</span></div>
+<div class="sp-panel"><div class="sp-draw"><div class="sp-cars ev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><strong>32 electric cars</strong><span class="sp-area">about 260 m&sup2;</span></div>
+<div class="sp-panel"><div class="sp-draw"><div class="sp-ghost" aria-hidden="true"><div class="sp-bus"></div></div></div><strong>1 standard bus</strong><span class="sp-area good">about 31 m&sup2;</span></div>
+</div>
+<p class="svg-caption">Author's calculation, drawn to one scale. Assumptions: a car of 4.5 m by 1.8 m carrying 1.5 people (within NACTO's range of one to two), and a 12 m by 2.55 m bus carrying 48 of its roughly 60 passengers. The dashed outline in the bus panel marks the space the 32 cars occupy. Standing footprint only: moving traffic needs additional gaps, so the real difference on a street is larger.</p>
+
+<h3 style="margin-top:3rem;">What the proposed system does with that space</h3>
+<p>The tram, the dedicated bus lanes and the formalised microbus and servee corridors in the scenes below are this arithmetic applied to specific streets. In each, the lane that once carried a few people per vehicle carries a vehicle with dozens or hundreds. The same number of people can then travel on fewer lanes, and the width that is released goes to people: a continuous cycle lane, wider and shaded footpaths, and the plazas and promenades shown below. Capacity rises while the amount of street given to vehicles falls, which is what a compact historic city needs.</p>
+
+<h3 style="margin-top:3rem;">Why electric cars do not solve the space problem</h3>
+<p>The third test is the one most often raised in answer to rising car numbers: switch to electric cars. It is a fair question to ask, because the Ministry of Energy is already drafting licensing criteria for charging stations to prepare for EV imports (see <a href="transport-energy.html">Transport energy</a>). If electrification could solve the problems of car growth, mass transit would matter less. It cannot, for the reasons below.</p>
+<p>Electric cars are a sensible way to clean up the vehicles that remain, including taxis, delivery vans and the cars households will keep. They are not a substitute for mass transit. Their benefit is limited to what comes out of the vehicle, mainly exhaust emissions and noise. The two problems this section is about, space and travel behaviour, are left where they were.</p>
+
+<div class="ev-grid">
+<div class="ev-card ev-yes">
+<h5>What electric cars change</h5>
+<ul>
+<li><strong>Exhaust emissions.</strong> No tailpipe pollutants or carbon dioxide from the vehicle in use, with the full effect depending on how the electricity is generated.</li>
+<li><strong>Noise.</strong> Less of the combined engine and vibration noise a vehicle makes, most noticeable at low speed. Tyre and road noise remain, and become the main source at higher speeds.</li>
+</ul>
+</div>
+<div class="ev-card ev-no">
+<h5>What electric cars leave unchanged</h5>
+<ul>
+<li><strong>Road space.</strong> An electric car is the same size as a petrol car, so 32 of them need the same 260 m&sup2; as in the comparison above.</li>
+<li><strong>Parking space.</strong> Each car still has to be stored, on the street or in a building, for most of the day.</li>
+<li><strong>Travel behaviour.</strong> The trip, the destination and the habit of driving it stay the same, so the city is still organised around the car.</li>
+<li><strong>Congestion.</strong> The same number of vehicles still queues in the same streets.</li>
+<li><strong>Particles from wear.</strong> The OECD finds that electric vehicles remove exhaust particles but are not likely to bring substantial reductions in particles from tyres, brakes and road surfaces.</li>
+</ul>
+</div>
+</div>
+
+<p>This matters for Syria now. An estimated 500,000 or more cars were imported between December 2024 and May 2026 (see <a href="planning-standards.html">Planning standards</a>). Cleaner cars alone would still add the same pressure on streets, parking and public space. Mass transit, walking and cycling are what keep that pressure down, and electric vehicles can then make the remaining car trips cleaner.</p>
+<p class="svg-caption">Sources: NACTO, <a href="https://nacto.org/publication/transit-street-design-guide/introduction/why-transit-streets-matter/designing-to-move-people/">Transit Street Design Guide</a>; OECD (2020), <a href="https://www.oecd.org/en/publications/2020/12/non-exhaust-particulate-emissions-from-road-transport_707739b7.html">Non-exhaust Particulate Emissions from Road Transport</a>.</p>
+
+<h3 style="margin-top:3rem;">Three places, reimagined</h3>
+<p>The sections above make the case in numbers: a compact core within walking and cycling reach, and a street that moves far more people when its space goes to mass transit, walking and cycling. The three scenes below show what that could look like in three Damascus places. They are AI-generated visualisations, not architectural proposals or official designs: a way of asking what some of Damascus's own places could become if public transport, walking and cycling were designed for, rather than squeezed in around private cars. The same moves repeat in each: a tram takes the space a traffic lane used to occupy; a continuous, shaded, two-way cycle lane runs alongside it, separated from both the tram and the remaining carriageway; car access is narrowed rather than removed outright; and the ground this frees up becomes a plaza, a promenade or a park, with trees, water and shade doing as much work as any building.</p>
+
+<h4 class="sp-h" style="margin-top:2.2rem;">Scene 1: the gateway</h4>
+<div class="illustration-wrap">
+<img src="images/reimagined-hejaz-plaza.jpg" alt="AI-generated visualisation of Al-Hejaz Railway Station square in Damascus reimagined with a tram line, solar-roofed stops, a protected cycle lane and a shaded pedestrian plaza with fountains and cafés" loading="lazy">
+</div>
+<p class="svg-caption">Al-Hejaz Railway Station square, reimagined. The Ottoman-era station building (one of Damascus's genuine landmarks, already preserved today) is given back a civic forecourt: fountains, shaded seating and cafés in place of what is largely an informal car park and taxi stand, with a tram and a protected, solar-shaded cycle lane running past it instead of mixed traffic.</p>
+
+<h4 class="sp-h" style="margin-top:2.2rem;">Scene 2: the historic edge</h4>
+<div class="illustration-wrap" style="margin-top:2.2rem;">
+<img src="images/reimagined-old-city-wall.jpg" alt="AI-generated visualisation of the Damascus Old City wall reimagined with a tree-lined pedestrian promenade, a two-way protected cycle lane and a dedicated tram line, with private car traffic reduced and pushed further from the wall" loading="lazy">
+</div>
+<p class="svg-caption">The Old City wall, reimagined. Rather than a wide carriageway running hard against the historic stone, a tree-lined promenade and a two-way cycle lane sit closest to the wall, with a tram in its own lane beyond them: cars and buses are narrowed and pushed further out, not banned outright.</p>
+
+<h4 class="sp-h" style="margin-top:2.2rem;">Scene 3: the river</h4>
+<div class="illustration-wrap" style="margin-top:2.2rem;">
+<img src="images/reimagined-barada-riverfront.jpg" alt="AI-generated visualisation of the Barada riverfront in Damascus reimagined with a tram and a protected, bike-share-served cycle lane along the street, and a reclaimed riverside terrace with a basketball court, skate ramp, table tennis and pull-up bars, linked by bridges to the Old City wall" loading="lazy">
+</div>
+<p class="svg-caption">The Barada riverfront, reimagined. A tram takes the street, alongside a protected cycle lane with bike-share docking; a hard embankment becomes a stepped terrace given over to a basketball court, a skate ramp, table tennis and pull-up bars, with bridges linking across to the Old City wall on the far bank.</p>
+
+<div class="sec-pager"><a class="prev" href="modes-policy.html"><span>&larr; Previous</span><strong>Measures by transport mode</strong></a><a class="next" href="transport-stats.html"><span>Next &rarr;</span><strong>Transport stats</strong></a></div>
+</div>
+</section>
+</main>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top">&uarr;</a>
+<footer>
+<div class="wrap foot-grid">
+<div>
+<h4>Sustainable Transport Syria (STS)</h4>
+
+<p style="opacity:0.85; max-width:44ch; font-size:0.9rem;">Sustainable Transport Syria (STS) is an independent initiative. Content is updated as new data, research and feedback become available.</p>
+
+</div>
+<div>
+<h4>Sections</h4>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="transport-planning.html">Transport planning discipline: Meaning of transport planning</a></li>
+<li><a href="evolution.html">Transport planning discipline: Evolution of transport planning</a></li>
+<li><a href="mobility.html">Transport characteristics in Syria: Mobility characteristics</a></li>
+<li><a href="governance.html">Transport characteristics in Syria: Institutional responsibility</a></li>
+<li><a href="planning-standards.html">Transport characteristics in Syria: Planning standards</a></li>
+<li><a href="transport-energy.html">Transport characteristics in Syria: Transport energy</a></li>
+<li><a href="strategy.html">Vision for Syria: Six-step roadmap</a></li>
+<li><a href="modes-policy.html">Vision for Syria: Measures by transport mode</a></li>
+<li><a href="vision.html">Vision for Damascus</a></li>
+<li><a href="transport-stats.html">Data and updates: Transport statistics</a></li>
+<li><a href="policy-updates.html">Data and updates: Policy and project updates</a></li>
+<li><a href="routing.html">Data and updates: Catchment explorer</a></li>
+<li><a href="download.html">Data and updates: Downloads</a></li>
+<li><a href="about.html">About Sustainable Transport Syria (STS)</a></li>
+</ul>
+</div>
+
+</div>
+<div class="wrap foot-bottom">
+<span>An independent initiative. Not affiliated with any government or employer.</span>
+
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+(function(){
+  var CENTER = [33.5108, 36.3057];
+  var WALK_BANDS = [{minutes:30,color:"#f54242",coords:[[[36.28616,33.51721],[36.2837,33.51344],[36.28272,33.511],[36.28266,33.51066],[36.28318,33.50753],[36.28535,33.50523],[36.28808,33.50108],[36.29179,33.49744],[36.29268,33.49653],[36.29471,33.49515],[36.29797,33.49304],[36.29806,33.49298],[36.30131,33.49226],[36.30133,33.49226],[36.30622,33.49258],[36.30791,33.49379],[36.30881,33.49462],[36.30982,33.49583],[36.31493,33.49866],[36.31765,33.49835],[36.31861,33.49841],[36.32276,33.49943],[36.32511,33.5017],[36.32934,33.50552],[36.32948,33.50585],[36.32907,33.51132],[36.32969,33.5131],[36.32969,33.51346],[36.32653,33.51774],[36.32645,33.5188],[36.32561,33.52191],[36.32543,33.52222],[36.32228,33.52421],[36.32063,33.5265],[36.32034,33.52672],[36.31774,33.52752],[36.31351,33.52832],[36.31195,33.52928],[36.31092,33.52876],[36.3099,33.52823],[36.30521,33.52656],[36.30251,33.52858],[36.3024,33.52873],[36.30231,33.52872],[36.29689,33.52729],[36.29645,33.52693],[36.29322,33.52442],[36.28971,33.52239],[36.28941,33.52219],[36.28616,33.51721]]]},{minutes:20,color:"#9c9c48",coords:[[[36.29238,33.51349],[36.29102,33.51204],[36.291,33.51168],[36.29215,33.50765],[36.29295,33.50494],[36.29337,33.50405],[36.29493,33.50341],[36.29915,33.50096],[36.30056,33.49974],[36.30169,33.49921],[36.30485,33.49971],[36.30981,33.49984],[36.30984,33.49985],[36.31392,33.5025],[36.31861,33.50593],[36.32065,33.50743],[36.32182,33.51257],[36.3211,33.51699],[36.3205,33.51755],[36.32037,33.51756],[36.31539,33.52052],[36.31509,33.52104],[36.31484,33.52131],[36.31301,33.52168],[36.30886,33.5226],[36.30546,33.52374],[36.3051,33.5238],[36.30477,33.52362],[36.30386,33.52306],[36.29959,33.52028],[36.29835,33.51939],[36.2951,33.51697],[36.29483,33.51673],[36.29238,33.51349]]]},{minutes:10,color:"#42f54e",coords:[[[36.30081,33.51337],[36.30031,33.51271],[36.29988,33.51138],[36.29957,33.51021],[36.29954,33.50986],[36.29963,33.50936],[36.30123,33.50764],[36.30514,33.505],[36.30742,33.5045],[36.30778,33.50456],[36.30992,33.5059],[36.31044,33.50627],[36.31075,33.5065],[36.3126,33.50836],[36.31324,33.50909],[36.31438,33.51045],[36.31468,33.51145],[36.3148,33.51272],[36.31477,33.51308],[36.31394,33.51371],[36.3125,33.51463],[36.31024,33.51601],[36.30751,33.5167],[36.3063,33.51665],[36.30594,33.51661],[36.3027,33.51546],[36.30081,33.51337]]]}];
+  var CYCLE_BANDS = [{minutes:40,color:"#f54242",coords:[[[36.21516,33.5534],[36.21179,33.54899],[36.21179,33.54392],[36.21179,33.5439],[36.21287,33.54131],[36.21223,33.53404],[36.21213,33.53353],[36.21069,33.52915],[36.20758,33.52221],[36.20732,33.51899],[36.2075,33.51873],[36.21158,33.51713],[36.21174,33.51708],[36.2191,33.51685],[36.22081,33.51726],[36.22087,33.51731],[36.22556,33.52244],[36.22637,33.52284],[36.23299,33.52427],[36.2342,33.52408],[36.2424,33.52541],[36.25119,33.52526],[36.25167,33.52412],[36.25355,33.51943],[36.25664,33.51242],[36.25081,33.51034],[36.24948,33.51064],[36.24917,33.51064],[36.2478,33.51071],[36.24746,33.51066],[36.24702,33.51055],[36.24655,33.51037],[36.2463,33.51025],[36.23948,33.50951],[36.23466,33.50635],[36.23364,33.50489],[36.23157,33.49921],[36.23125,33.49874],[36.23066,33.49746],[36.2304,33.49677],[36.22763,33.49015],[36.22115,33.48827],[36.22016,33.48834],[36.21915,33.48817],[36.21206,33.48521],[36.2056,33.48644],[36.20497,33.48632],[36.20446,33.48616],[36.20389,33.48588],[36.20287,33.48524],[36.20477,33.48218],[36.20088,33.47518],[36.20288,33.47219],[36.20679,33.47165],[36.207,33.47184],[36.20792,33.47269],[36.20844,33.47336],[36.21496,33.47953],[36.21619,33.48013],[36.21815,33.48104],[36.21882,33.48133],[36.22097,33.48235],[36.22307,33.48335],[36.22502,33.48422],[36.22745,33.48512],[36.23,33.48608],[36.23052,33.48627],[36.23247,33.48651],[36.23754,33.47935],[36.2363,33.47276],[36.23641,33.46969],[36.23528,33.46433],[36.235,33.4621],[36.23688,33.45808],[36.23735,33.45761],[36.23808,33.45722],[36.2395,33.45712],[36.24139,33.45691],[36.24379,33.45638],[36.24465,33.45608],[36.24518,33.45625],[36.24581,33.45775],[36.25139,33.46307],[36.25559,33.4654],[36.25593,33.46551],[36.26182,33.46756],[36.26422,33.4686],[36.26946,33.46959],[36.2723,33.4718],[36.27761,33.46515],[36.27769,33.46256],[36.2777,33.46246],[36.27724,33.45796],[36.27242,33.45515],[36.27128,33.45317],[36.26669,33.44799],[36.26434,33.44667],[36.26345,33.44054],[36.25787,33.43656],[36.25207,33.43703],[36.25188,33.43702],[36.25138,33.43649],[36.24973,33.43467],[36.2482,33.43277],[36.24823,33.43262],[36.2488,33.43162],[36.25026,33.43087],[36.25107,33.43039],[36.25193,33.42986],[36.2572,33.42299],[36.26045,33.42143],[36.26205,33.42198],[36.26714,33.4281],[36.2707,33.42749],[36.27164,33.42727],[36.27722,33.42714],[36.28041,33.42882],[36.28538,33.42752],[36.28757,33.42286],[36.2883,33.42226],[36.28894,33.42173],[36.28951,33.42129],[36.29173,33.421],[36.29912,33.41848],[36.30255,33.41954],[36.30476,33.42194],[36.30415,33.42549],[36.30868,33.43259],[36.31476,33.42817],[36.31509,33.42772],[36.31642,33.42651],[36.31931,33.42471],[36.32107,33.42427],[36.3214,33.42419],[36.32772,33.42642],[36.33127,33.42702],[36.33364,33.42869],[36.33799,33.43182],[36.34293,33.43193],[36.34507,33.43121],[36.34702,33.43079],[36.34876,33.43021],[36.3489,33.43025],[36.3499,33.43296],[36.35517,33.43876],[36.35638,33.44056],[36.35745,33.44253],[36.35856,33.44595],[36.36432,33.44961],[36.36765,33.45098],[36.37479,33.45609],[36.37559,33.45522],[36.37751,33.45171],[36.37758,33.44945],[36.37788,33.44823],[36.37837,33.44761],[36.37901,33.44725],[36.38247,33.44724],[36.38852,33.44668],[36.39053,33.44833],[36.39047,33.44876],[36.38992,33.45031],[36.39612,33.45642],[36.39711,33.45602],[36.39776,33.45585],[36.39949,33.45695],[36.39954,33.45723],[36.39892,33.45895],[36.39874,33.4668],[36.40155,33.4734],[36.40448,33.47527],[36.40847,33.47815],[36.40897,33.48171],[36.40916,33.48607],[36.40903,33.48622],[36.40899,33.48627],[36.40761,33.48717],[36.40822,33.49565],[36.41203,33.50192],[36.41482,33.50428],[36.41697,33.51116],[36.41595,33.51462],[36.41636,33.52024],[36.41638,33.52082],[36.41552,33.52281],[36.41201,33.52643],[36.41021,33.53115],[36.40976,33.53212],[36.405,33.53864],[36.40202,33.54324],[36.39811,33.54915],[36.39549,33.55292],[36.39517,33.55301],[36.3921,33.5533],[36.38765,33.55874],[36.38616,33.56201],[36.3794,33.56603],[36.37829,33.56938],[36.37272,33.57603],[36.37166,33.57732],[36.37098,33.57748],[36.37036,33.57754],[36.3699,33.57751],[36.36933,33.57739],[36.36887,33.5772],[36.36821,33.57672],[36.36771,33.57608],[36.3669,33.57433],[36.36501,33.57209],[36.36455,33.57114],[36.36422,33.57034],[36.36377,33.56958],[36.3631,33.56847],[36.35488,33.57102],[36.35491,33.57416],[36.35541,33.57605],[36.35583,33.57706],[36.35688,33.57895],[36.35732,33.58319],[36.35727,33.58327],[36.35585,33.58443],[36.35,33.58728],[36.34726,33.58719],[36.34647,33.58655],[36.34571,33.58559],[36.34507,33.58487],[36.34476,33.58425],[36.33774,33.58029],[36.33221,33.58284],[36.33167,33.5834],[36.33101,33.58382],[36.33043,33.58402],[36.32974,33.58416],[36.32848,33.58175],[36.32809,33.5805],[36.32822,33.57979],[36.32774,33.57462],[36.32015,33.57127],[36.31987,33.57117],[36.31938,33.57095],[36.31904,33.57072],[36.31327,33.56879],[36.30817,33.57571],[36.30894,33.57883],[36.30893,33.57899],[36.30947,33.5826],[36.30956,33.58285],[36.30677,33.58455],[36.30326,33.58535],[36.29607,33.58293],[36.29247,33.58078],[36.28948,33.57508],[36.28717,33.57168],[36.28658,33.57087],[36.28673,33.57009],[36.28627,33.56417],[36.28611,33.5635],[36.28618,33.56271],[36.28651,33.55759],[36.28176,33.55349],[36.27507,33.55629],[36.27357,33.55736],[36.2731,33.55761],[36.26851,33.55901],[36.26761,33.55937],[36.26681,33.5593],[36.2664,33.55914],[36.26529,33.55857],[36.25962,33.55504],[36.25694,33.55461],[36.24989,33.55706],[36.24694,33.56006],[36.24346,33.55912],[36.24155,33.55747],[36.2399,33.55372],[36.23789,33.55165],[36.23739,33.55128],[36.23145,33.54911],[36.22519,33.55307],[36.22344,33.55543],[36.2231,33.556],[36.22224,33.55658],[36.2217,33.55658],[36.21601,33.55437],[36.21569,33.55406],[36.21516,33.5534]]]},{minutes:30,color:"#b97e46",coords:[[[36.23635,33.54006],[36.23636,33.53291],[36.23591,33.53101],[36.23638,33.5294],[36.23687,33.52935],[36.24075,33.52812],[36.24123,33.52785],[36.24167,33.52767],[36.24221,33.52756],[36.24302,33.5276],[36.25119,33.52526],[36.25167,33.52412],[36.25355,33.51943],[36.25664,33.51242],[36.25081,33.51034],[36.24948,33.51064],[36.24917,33.51064],[36.2478,33.51071],[36.24746,33.51066],[36.24702,33.51055],[36.24655,33.51037],[36.2463,33.51025],[36.23948,33.50951],[36.23466,33.50635],[36.23364,33.50489],[36.23116,33.49744],[36.2293,33.48965],[36.23052,33.48627],[36.23247,33.48651],[36.23315,33.48659],[36.23367,33.48672],[36.23667,33.48837],[36.24296,33.49028],[36.24545,33.4907],[36.24751,33.49077],[36.25167,33.4908],[36.25724,33.48451],[36.25845,33.47892],[36.26018,33.47576],[36.26529,33.47035],[36.26663,33.4701],[36.26685,33.47008],[36.26946,33.46959],[36.2723,33.4718],[36.27761,33.46515],[36.27769,33.46256],[36.2777,33.46246],[36.27724,33.45796],[36.27242,33.45515],[36.27128,33.45317],[36.27028,33.44974],[36.27098,33.4466],[36.272,33.44579],[36.27331,33.4456],[36.27447,33.44544],[36.27938,33.44717],[36.28729,33.44895],[36.29002,33.44396],[36.29006,33.44388],[36.29081,33.44317],[36.29172,33.44302],[36.29182,33.44303],[36.29235,33.44356],[36.29335,33.44492],[36.29966,33.45126],[36.29987,33.45133],[36.30563,33.45339],[36.30778,33.45537],[36.30926,33.45729],[36.31272,33.46001],[36.31762,33.45383],[36.31754,33.45168],[36.31777,33.44999],[36.32133,33.45047],[36.32953,33.45176],[36.33275,33.45337],[36.33685,33.46114],[36.3385,33.46309],[36.34021,33.46521],[36.3411,33.46632],[36.34596,33.47208],[36.34944,33.47029],[36.35053,33.46992],[36.35898,33.46973],[36.3593,33.46967],[36.36152,33.46926],[36.36805,33.4666],[36.3711,33.46702],[36.37162,33.46915],[36.37177,33.47055],[36.37365,33.47881],[36.37615,33.48079],[36.3764,33.48092],[36.37778,33.48289],[36.37896,33.48511],[36.37896,33.48517],[36.37753,33.48648],[36.37642,33.48804],[36.37532,33.49582],[36.38033,33.49945],[36.38063,33.4995],[36.38115,33.49958],[36.38143,33.49961],[36.38246,33.50638],[36.38542,33.5088],[36.38762,33.51129],[36.38766,33.51135],[36.38778,33.51181],[36.38595,33.5195],[36.3847,33.52306],[36.3839,33.52444],[36.37789,33.5302],[36.37398,33.53592],[36.37049,33.54243],[36.36938,33.54315],[36.3649,33.54458],[36.35812,33.54908],[36.35478,33.55557],[36.35438,33.55645],[36.3503,33.55982],[36.34972,33.55987],[36.34884,33.55926],[36.34064,33.56076],[36.33789,33.56284],[36.33646,33.56404],[36.3327,33.56715],[36.33066,33.56882],[36.32203,33.56967],[36.32065,33.56961],[36.31327,33.56879],[36.31126,33.5658],[36.31169,33.5575],[36.31035,33.55677],[36.30879,33.55605],[36.30804,33.55558],[36.30491,33.55438],[36.2993,33.5551],[36.29744,33.55462],[36.29732,33.55455],[36.29681,33.5525],[36.29719,33.55149],[36.29665,33.54499],[36.29049,33.54041],[36.28623,33.54256],[36.2836,33.54502],[36.27776,33.54539],[36.27447,33.54614],[36.27297,33.54642],[36.27289,33.54637],[36.27111,33.54551],[36.2709,33.54541],[36.27065,33.54528],[36.26993,33.54445],[36.26984,33.54409],[36.26607,33.53748],[36.26054,33.53954],[36.2595,33.54034],[36.25615,33.54235],[36.25141,33.54473],[36.25114,33.54488],[36.24243,33.5439],[36.23894,33.54392],[36.23721,33.54259],[36.23635,33.54006]]]},{minutes:20,color:"#7eb94a",coords:[[[36.25355,33.51943],[36.25664,33.51242],[36.25639,33.50912],[36.25636,33.5079],[36.25628,33.50551],[36.25604,33.50258],[36.25636,33.50222],[36.25802,33.50093],[36.2624,33.4951],[36.26269,33.49151],[36.26599,33.491],[36.26681,33.49086],[36.26934,33.49098],[36.27582,33.49088],[36.27632,33.49083],[36.28256,33.49141],[36.28393,33.48274],[36.28097,33.47851],[36.27951,33.47537],[36.28004,33.47475],[36.28047,33.4743],[36.28566,33.46955],[36.28575,33.46951],[36.2882,33.46982],[36.28835,33.47009],[36.2895,33.47177],[36.29647,33.47544],[36.30183,33.47231],[36.30252,33.47197],[36.30489,33.47059],[36.30505,33.47054],[36.30883,33.47011],[36.31046,33.47141],[36.31709,33.47587],[36.318,33.47712],[36.31981,33.48015],[36.32083,33.48213],[36.3217,33.48373],[36.32253,33.4853],[36.32933,33.48868],[36.33353,33.48668],[36.34086,33.48146],[36.34178,33.48097],[36.34451,33.48226],[36.34736,33.48402],[36.34868,33.48635],[36.3482,33.49094],[36.34817,33.4913],[36.34799,33.49619],[36.35195,33.50394],[36.3563,33.50962],[36.35677,33.51127],[36.35652,33.51321],[36.35611,33.51481],[36.35211,33.51828],[36.34844,33.52066],[36.34437,33.52776],[36.33871,33.53099],[36.33714,33.53423],[36.33524,33.53723],[36.33382,33.53976],[36.32773,33.54381],[36.32686,33.5442],[36.32626,33.54413],[36.3248,33.54402],[36.32413,33.54397],[36.31631,33.54806],[36.31525,33.54937],[36.31492,33.5497],[36.31339,33.55015],[36.30651,33.55098],[36.30626,33.55091],[36.30434,33.54988],[36.3041,33.54964],[36.29665,33.54499],[36.29049,33.54041],[36.28715,33.53953],[36.28691,33.53946],[36.28627,33.53884],[36.28586,33.53805],[36.28411,33.53455],[36.28392,33.53428],[36.28166,33.53132],[36.27413,33.52873],[36.27085,33.52726],[36.26819,33.52613],[36.26596,33.52532],[36.2589,33.52444],[36.25425,33.52296],[36.25355,33.51943]]]},{minutes:10,color:"#42f54e",coords:[[[36.28509,33.51526],[36.2828,33.51288],[36.28164,33.51118],[36.28163,33.51082],[36.28477,33.50789],[36.28653,33.50606],[36.29112,33.49844],[36.29855,33.49379],[36.29881,33.49363],[36.30357,33.49396],[36.30795,33.49575],[36.31198,33.50003],[36.32014,33.49953],[36.32124,33.49928],[36.32145,33.49926],[36.32313,33.50057],[36.32318,33.50074],[36.32282,33.50194],[36.32718,33.50918],[36.32651,33.51272],[36.32189,33.51858],[36.31511,33.52213],[36.30958,33.52643],[36.30652,33.5276],[36.30248,33.52764],[36.30212,33.52757],[36.29765,33.52621],[36.29035,33.52154],[36.28509,33.51526]]]}];
+
+  var map = L.map('catchmentMap', { scrollWheelZoom: false }).setView(CENTER, 13);
+
+  // Free raster basemaps keep changing their access terms (OSM's own servers now
+  // block most embedded apps; CARTO now requires an API key). The light grey canvas
+  // style we tried first loaded, but carries no street names or landmarks, which
+  // made the map hard to orient against. Esri's "World Street Map" is also free and
+  // key-free but includes roads, place names and neighbourhood labels, so it's used
+  // as the primary layer here; if it ever fails to load, we fall back automatically
+  // to Wikimedia's no-key OSM-based tiles rather than leaving a blank map.
+  var esriStreets = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri. Source: Esri, HERE, Garmin, FAO, NOAA, USGS',
+    maxZoom: 18
+  });
+  var wikimediaFallback = L.tileLayer('https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors, tiles by Wikimedia',
+    maxZoom: 18
+  });
+  var fellBack = false;
+  function useFallbackBasemap(){
+    if (fellBack) return;
+    fellBack = true;
+    map.removeLayer(esriStreets);
+    wikimediaFallback.addTo(map);
+  }
+  esriStreets.on('tileerror', useFallbackBasemap);
+  esriStreets.addTo(map);
+
+  L.circleMarker(CENTER, { radius: 7, color: '#16241F', weight: 2, fillColor: '#F5F1E7', fillOpacity: 1 })
+    .addTo(map)
+    .bindTooltip('Reference point');
+
+  var currentLayer = null;
+
+  function renderLegend(bands){
+    var el = document.getElementById('catchLegend');
+    el.innerHTML = bands.slice().sort(function(a,b){return a.minutes-b.minutes;}).map(function(b){
+      return '<span class="catch-legend-item"><span class="catch-swatch" style="background:'+b.color+'"></span>'+b.minutes+' min</span>';
+    }).join('');
+  }
+
+  function showBands(bands){
+    if (currentLayer) { map.removeLayer(currentLayer); }
+    currentLayer = L.layerGroup();
+    bands.forEach(function(b){
+      L.geoJSON({ type: 'Feature', geometry: { type: 'Polygon', coordinates: b.coords } }, {
+        style: { fillColor: b.color, color: b.color, weight: 1.2, fillOpacity: 0.42, opacity: 0.75 }
+      }).addTo(currentLayer);
+    });
+    currentLayer.addTo(map);
+    renderLegend(bands);
+    try { map.fitBounds(currentLayer.getBounds(), { padding: [16,16] }); } catch(e) {}
+  }
+
+  var catchBtns = document.querySelectorAll('#catchTabsNav .tab-btn');
+  catchBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      catchBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      showBands(btn.dataset.catch === 'cycle' ? CYCLE_BANDS : WALK_BANDS);
+    });
+  });
+
+  showBands(WALK_BANDS);
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
