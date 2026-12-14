@@ -1,0 +1,48 @@
+"""Extract the railway lines of Syria from an OpenStreetMap extract and simplify them for web mapping.
+
+Usage:  python extract_rail.py syria-latest.osm.pbf syria-rail-lines.geojson
+Needs:  pip install osmium
+Data:   OpenStreetMap contributors, ODbL 1.0. OpenStreetMap records the track that is mapped,
+        not whether trains run on it today.
+"""
+import sys, json, math, osmium
+
+SRC, DST = sys.argv[1], sys.argv[2]
+BBOX = (35.6, 32.2, 42.5, 37.25)          # west, south, east, north
+SKIP_SERVICE = {'yard', 'siding', 'spur', 'crossover'}
+LABEL = {'track': 'Track in place (standard gauge or gauge not recorded)',
+         'hejaz': 'Track in place, narrow gauge (1,050 mm, Hejaz line)',
+         'disused': 'Disused or abandoned track'}
+
+class Rail(osmium.SimpleHandler):
+    def __init__(self):
+        super().__init__(); self.ways = []
+    def way(self, w):
+        kind = w.tags.get('railway')
+        if kind not in ('rail', 'disused', 'abandoned') or w.tags.get('service') in SKIP_SERVICE:
+            return
+        try: pts = [(n.lon, n.lat) for n in w.nodes]
+        except Exception: return
+        if len(pts) < 2 or not any(BBOX[0] <= x <= BBOX[2] and BBOX[1] <= y <= BBOX[3] for x, y in pts):
+            return
+        cls = 'disused' if kind != 'rail' else ('hejaz' if w.tags.get('gauge') == '1050' else 'track')
+        self.ways.append((cls, pts))
+
+def simplify(p, eps):                      # Douglas-Peucker
+    if len(p) < 3: return p
+    (x1, y1), (x2, y2) = p[0], p[-1]
+    dx, dy = x2 - x1, y2 - y1; n = math.hypot(dx, dy) or 1e-12
+    dmax, i = 0, 0
+    for k in range(1, len(p) - 1):
+        d = abs(dy * (p[k][0] - x1) - dx * (p[k][1] - y1)) / n
+        if d > dmax: dmax, i = d, k
+    return simplify(p[:i + 1], eps)[:-1] + simplify(p[i:], eps) if dmax > eps else [p[0], p[-1]]
+
+h = Rail(); h.apply_file(SRC, locations=True)
+feats = []
+for cls in ('track', 'hejaz', 'disused'):
+    lines = [[[round(x, 4), round(y, 4)] for x, y in simplify(p, 0.0006)] for c, p in h.ways if c == cls]
+    feats.append({'type': 'Feature', 'properties': {'cls': cls, 'label': LABEL[cls]},
+                  'geometry': {'type': 'MultiLineString', 'coordinates': lines}})
+json.dump({'type': 'FeatureCollection', 'features': feats}, open(DST, 'w'), separators=(',', ':'))
+print('wrote', DST)

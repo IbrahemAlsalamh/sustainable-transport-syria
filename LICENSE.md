@@ -40,8 +40,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Street network and catchment files: ODbL
+## Street network, catchment and railway files: ODbL
 
-The street network (`damascus-network.txt`, `damascus-network-edges.geojson`, `damascus-network-nodes.geojson`) and the catchment polygons are derived from OpenStreetMap data, copyright OpenStreetMap contributors, and are available under the Open Database Licence (ODbL 1.0). Any reuse must credit OpenStreetMap and share derived databases under the same licence.
+The street network (`damascus-network.txt`, `damascus-network-edges.geojson`, `damascus-network-nodes.geojson`), the catchment polygons and the railway network (`syria-rail-network.geojson`) are derived from OpenStreetMap data, copyright OpenStreetMap contributors, and are available under the Open Database Licence (ODbL 1.0). Any reuse must credit OpenStreetMap and share derived databases under the same licence.
 
 Full text: https://opendatacommons.org/licenses/odbl/1-0/
