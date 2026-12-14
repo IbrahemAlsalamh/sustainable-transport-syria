@@ -1,11 +1,14 @@
 """Extract the railway lines of Syria from an OpenStreetMap extract and simplify them for web mapping.
 
 Usage:  python extract_rail.py syria-latest.osm.pbf syria-rail-lines.geojson
-Needs:  pip install osmium
+Needs:  pip install osmium shapely
 Data:   OpenStreetMap contributors, ODbL 1.0. OpenStreetMap records the track that is mapped,
         not whether trains run on it today.
 """
 import sys, json, math, osmium
+import shapely.wkt as wkt
+from shapely.geometry import LineString
+from shapely.ops import unary_union
 
 SRC, DST = sys.argv[1], sys.argv[2]
 BBOX = (35.6, 32.2, 42.5, 37.25)          # west, south, east, north
@@ -39,6 +42,20 @@ def simplify(p, eps):                      # Douglas-Peucker
     return simplify(p[:i + 1], eps)[:-1] + simplify(p[i:], eps) if dmax > eps else [p[0], p[-1]]
 
 h = Rail(); h.apply_file(SRC, locations=True)
+
+# Keep only track inside Syria: clip to the national boundary relation in the same extract
+wf, border = osmium.geom.WKTFactory(), []
+for o in osmium.FileProcessor(SRC).with_locations().with_areas(osmium.filter.TagFilter(('admin_level', '2'))):
+    if o.is_area() and o.tags.get('admin_level') == '2' and (o.tags.get('name:en') or '').startswith('Syria'):
+        border.append(wkt.loads(wf.create_multipolygon(o)))
+border = unary_union(border).buffer(0.01)
+clipped = []
+for cls, pts in h.ways:
+    g = LineString(pts).intersection(border)
+    for part in ([g] if g.geom_type == 'LineString' else list(getattr(g, 'geoms', []))):
+        if part.geom_type == 'LineString' and len(part.coords) > 1:
+            clipped.append((cls, list(part.coords)))
+h.ways = clipped
 feats = []
 for cls in ('track', 'hejaz', 'disused'):
     lines = [[[round(x, 4), round(y, 4)] for x, y in simplify(p, 0.0006)] for c, p in h.ways if c == cls]
